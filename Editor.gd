@@ -1065,6 +1065,12 @@ func _apply_node_data_to_node(node, data:Dictionary):
 				node.reqs_preset_line.text = str(data["reqs_id"])
 			if data.has("disabled"):
 				node.disabled_checkbox.button_pressed = bool(data["disabled"])
+			# A choice's price (cost_resource: vigor / focus / cash, cost_amount: a number or a
+			# variable) is authored in the browser editor. There is no control for it here; the
+			# two fields are carried through a load and save untouched.
+			for cost_key in ["cost_resource", "cost_amount"]:
+				if data.has(cost_key):
+					node.node_data[cost_key] = data[cost_key]
 			if data.has("icon_id"):
 				if str(data["icon_id"]) == "":
 					node.icon_dropdown.select(0)
